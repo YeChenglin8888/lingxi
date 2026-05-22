@@ -1,0 +1,70 @@
+{
+  "easycom": {
+    "autoscan": {
+      "custom": {
+        "^mp-html$": "mp-html/components/mp-html/mp-html"
+      }
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "灵犀古籍AI",
+        "navigationBarBackgroundColor": "#121212",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/chart/chart",
+      "style": {
+        "navigationBarTitleText": "命盘详情",
+        "navigationBarBackgroundColor": "#121212",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/chat/chat",
+      "style": {
+        "navigationBarTitleText": "AI解惑",
+        "navigationBarBackgroundColor": "#121212",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "档案管理",
+        "navigationBarBackgroundColor": "#121212",
+        "navigationBarTextStyle": "white"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "灵犀古籍AI",
+    "navigationBarBackgroundColor": "#121212",
+    "backgroundColor": "#121212",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#C34A36",
+    "backgroundColor": "#121212",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "排盘"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "解惑"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "档案"
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+<!-- pages/chart/chart.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="grid-lines"></view>
+    <view class="star star-1"></view>
+    <view class="star star-2"></view>
+    <view class="star star-3"></view>
+  </view>
+
+  <!-- 无数据提示 -->
+  <view class="empty-state" wx:if="{{!baziResult}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">☯</text>
+    </view>
+    <text class="empty-text">暂无命盘数据</text>
+    <text class="empty-desc">请先在排盘页面填写信息</text>
+    <button class="btn-ghost empty-btn" bindtap="goBack">返回排盘</button>
+  </view>
+
+  <!-- 命盘内容 -->
+  <view class="content" wx:if="{{baziResult}}">
+    <!-- 四柱八字 -->
+    <view class="card pillars-card">
+      <view class="card-header">
+        <text class="card-header-icon">🏛</text>
+        <text class="card-header-text">四柱八字</text>
+        <text class="card-header-sub">命盘核心</text>
+      </view>
+
+      <view class="pillars-grid">
+        <view class="pillar-header" wx:for="{{pillarLabels}}" wx:key="*this">
+          <text>{{item}}</text>
+        </view>
+        <view class="pillar-row">
+          <text
+            class="gan"
+            wx:for="{{pillars}}"
+            wx:key="gan_zhi"
+            style="color: {{item.wuxingColor.gan}}"
+          >
+            {{item.gan}}
+          </text>
+        </view>
+        <view class="pillar-row">
+          <text
+            class="zhi"
+            wx:for="{{pillars}}"
+            wx:key="gan_zhi"
+            style="color: {{item.wuxingColor.zhi}}"
+          >
+            {{item.zhi}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 藏干 -->
+      <view class="canggan-divider">
+        <text class="divider-line"></text>
+        <text class="divider-label">藏干</text>
+        <text class="divider-line"></text>
+      </view>
+      <view class="canggan-row">
+        <view class="canggan-item" wx:for="{{pillars}}" wx:key="gan_zhi">
+          <text class="canggan-text">{{item.cangganText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日主信息 -->
+    <view class="card day-master-card">
+      <view class="card-header">
+        <text class="card-header-icon">☀</text>
+        <text class="card-header-text">日主</text>
+      </view>
+      <view class="day-master-content">
+        <view class="day-master-circle">
+          <text class="gan-large" style="color: {{dayMasterColor}}">
+            {{baziResult.day_master.gan}}
+          </text>
+        </view>
+        <view class="day-master-info">
+          <text class="wuxing-tag" style="color: {{dayMasterColor}}">
+            {{baziResult.day_master.wuxing}}
+          </text>
+          <text class="day-master-desc">{{baziResult.day_master.gan}}命 · {{baziResult.day_master.shishen}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 十神配置 -->
+    <view class="card shishen-card">
+      <view class="card-header">
+        <text class="card-header-icon">⚡</text>
+        <text class="card-header-text">十神配置</text>
+      </view>
+      <view class="shishen-grid">
+        <view class="shishen-item" wx:for="{{shishenList}}" wx:key="label">
+          <text class="pillar-label">{{item.label}}</text>
+          <text class="shishen-text" style="color: {{item.color}}">{{item.shishen}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 五行分布 -->
+    <view class="card wuxing-card">
+      <view class="card-header">
+        <text class="card-header-icon">🌿</text>
+        <text class="card-header-text">五行能量</text>
+      </view>
+      <view class="wuxing-bars">
+        <view class="wuxing-bar" wx:for="{{wuxingList}}" wx:key="name">
+          <view class="wuxing-label-row">
+            <view class="wx-icon">
+              <text style="color: {{item.color}}">{{item.icon}}</text>
+            </view>
+            <text class="wx-name" style="color: {{item.color}}">{{item.name}}</text>
+            <text class="wx-count">{{item.count}}个</text>
+          </view>
+          <view class="bar-track">
+            <view
+              class="bar-fill"
+              style="width: {{item.percent}}%; background: {{item.color}}"
+            ></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大运 -->
+    <view class="card dayun-card" wx:if="{{baziResult.dayun && baziResult.dayun.length > 0}}">
+      <view class="card-header">
+        <text class="card-header-icon">📅</text>
+        <text class="card-header-text">大运</text>
+        <text class="card-header-sub">{{baziResult.dayun.length}}柱</text>
+      </view>
+      <scroll-view class="dayun-scroll" scroll-x>
+        <view class="dayun-list">
+          <view
+            class="dayun-item"
+            wx:for="{{baziResult.dayun}}"
+            wx:key="gan_zhi"
+          >
+            <text class="dayun-gz">{{item.gan_zhi}}</text>
+            <text class="dayun-age">{{item.start_age}}-{{item.end_age}}岁</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-primary chat-btn" bindtap="goChat">
+        <text>开始 AI 解读</text>
+      </button>
+      <button class="btn-ghost rechart-btn" bindtap="goBack">
+        <text>重新排盘</text>
+      </button>
+    </view>
+  </view>
+</view>

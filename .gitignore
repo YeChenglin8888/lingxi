@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Embedding data files (large files)
+data/embeddings_v2/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+.hbuilderx/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

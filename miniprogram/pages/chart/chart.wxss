@@ -1,0 +1,453 @@
+/* pages/chart/chart.wxss */
+
+.page {
+  min-height: 100vh;
+  padding: 30rpx;
+  position: relative;
+  padding-bottom: 200rpx;
+}
+
+/* ==================== 背景 ==================== */
+.bg-decoration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212,175,55,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,0.02) 1px, transparent 1px);
+  background-size: 60rpx 60rpx;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12rpx var(--accent);
+}
+
+.star-1 { width: 4rpx; height: 4rpx; top: 20%; left: 15%; animation: twinkle 3s ease-in-out infinite; }
+.star-2 { width: 6rpx; height: 6rpx; top: 45%; right: 20%; animation: twinkle 4s ease-in-out infinite 1s; }
+.star-3 { width: 3rpx; height: 3rpx; top: 70%; left: 25%; animation: twinkle 3.5s ease-in-out infinite 0.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.7; }
+}
+
+/* ==================== 内容 ==================== */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 60rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.empty-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(212,175,55,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  background: rgba(212,175,55,0.05);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+.empty-text {
+  color: var(--text-secondary);
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  color: var(--text-dim);
+  font-size: 24rpx;
+  margin-bottom: 48rpx;
+  letter-spacing: 2rpx;
+}
+
+.empty-btn {
+  width: 60%;
+}
+
+/* ==================== 卡片系统 ==================== */
+.card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid rgba(212, 175, 55, 0.12);
+  backdrop-filter: blur(10rpx);
+  position: relative;
+  overflow: hidden;
+  animation: slide-up 0.5s ease-out;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid rgba(212, 175, 55, 0.1);
+}
+
+.card-header-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.card-header-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  letter-spacing: 3rpx;
+}
+
+.card-header-sub {
+  font-size: 22rpx;
+  color: var(--text-dim);
+  margin-left: auto;
+  padding: 4rpx 12rpx;
+  background: rgba(212,175,55,0.1);
+  border-radius: 20rpx;
+}
+
+/* ==================== 四柱八字 ==================== */
+.pillars-card {
+  animation-delay: 0s;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+
+.pillar-header {
+  text-align: center;
+  padding: 12rpx;
+  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pillar-header text {
+  font-size: 22rpx;
+  color: var(--text-dim);
+  letter-spacing: 2rpx;
+}
+
+.pillar-row {
+  display: contents;
+}
+
+.gan, .zhi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 16rpx;
+  font-size: 52rpx;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12rpx;
+  margin-top: 8rpx;
+  text-shadow: 0 0 20rpx currentColor;
+  position: relative;
+}
+
+.gan {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.zhi {
+  font-size: 48rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+/* 藏干 */
+.canggan-divider {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 12rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.divider-label {
+  font-size: 20rpx;
+  color: var(--text-dim);
+  letter-spacing: 4rpx;
+}
+
+.canggan-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.canggan-item {
+  text-align: center;
+  padding: 16rpx;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12rpx;
+}
+
+.canggan-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+/* ==================== 日主 ==================== */
+.day-master-card {
+  animation-delay: 0.1s;
+}
+
+.day-master-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.day-master-circle {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(212, 175, 55, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(212,175,55,0.08), transparent);
+  margin-bottom: 20rpx;
+  position: relative;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.day-master-circle::before {
+  content: "";
+  position: absolute;
+  inset: -8rpx;
+  border-radius: 50%;
+  border: 1rpx dashed rgba(212, 175, 55, 0.15);
+  animation: rotate-slow 20s linear infinite;
+}
+
+.gan-large {
+  font-size: 80rpx;
+  font-weight: bold;
+  text-shadow: 0 0 30rpx currentColor;
+}
+
+.day-master-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wuxing-tag {
+  font-size: 28rpx;
+  padding: 8rpx 24rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 12rpx;
+}
+
+.day-master-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
+}
+
+/* ==================== 十神 ==================== */
+.shishen-card {
+  animation-delay: 0.2s;
+}
+
+.shishen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.shishen-item {
+  text-align: center;
+  padding: 20rpx 12rpx;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.pillar-label {
+  font-size: 20rpx;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.shishen-text {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+/* ==================== 五行分布 ==================== */
+.wuxing-card {
+  animation-delay: 0.3s;
+}
+
+.wuxing-bars {
+  padding: 8rpx 0;
+}
+
+.wuxing-bar {
+  margin-bottom: 24rpx;
+}
+
+.wuxing-label-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.wx-icon {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+.wx-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  flex: 1;
+}
+
+.wx-count {
+  font-size: 22rpx;
+  color: var(--text-dim);
+}
+
+.bar-track {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.8s ease;
+  box-shadow: 0 0 8rpx currentColor;
+}
+
+/* ==================== 大运 ==================== */
+.dayun-card {
+  animation-delay: 0.4s;
+}
+
+.dayun-scroll {
+  white-space: nowrap;
+}
+
+.dayun-list {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 12rpx 0;
+}
+
+.dayun-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(212, 175, 55, 0.12);
+  min-width: 100rpx;
+  position: relative;
+}
+
+.dayun-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+.dayun-gz {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.dayun-age {
+  font-size: 20rpx;
+  color: var(--text-dim);
+  margin-top: 8rpx;
+}
+
+/* ==================== 操作按钮 ==================== */
+.action-buttons {
+  margin-top: 40rpx;
+  display: flex;
+  gap: 16rpx;
+}
+
+.chat-btn {
+  flex: 2;
+  padding: 28rpx 0;
+  font-size: 30rpx;
+  font-weight: bold;
+  letter-spacing: 6rpx;
+}
+
+.rechart-btn {
+  flex: 1;
+  padding: 28rpx 0;
+  font-size: 26rpx;
+  letter-spacing: 3rpx;
+}

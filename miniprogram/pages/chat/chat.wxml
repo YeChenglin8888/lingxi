@@ -1,0 +1,134 @@
+<!-- pages/chat/chat.wxml -->
+<view class="page">
+  <!-- 背景 -->
+  <view class="chat-bg"></view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="message-list"
+    scroll-y
+    scroll-top="{{scrollTop}}"
+  >
+    <!-- 无消息提示 -->
+    <view class="welcome" wx:if="{{messages.length === 0}}">
+      <text class="welcome-icon">☯</text>
+      <text class="welcome-title">灵犀古籍 AI</text>
+      <text class="welcome-desc">请问您想了解哪方面的命理问题？</text>
+      <view class="welcome-divider">
+        <text class="welcome-divider-text">—— 快捷问答 ——</text>
+      </view>
+      <view class="quick-questions">
+        <view
+          class="quick-item"
+          wx:for="{{quickQuestions}}"
+          wx:key="*this"
+          bindtap="sendQuickQuestion"
+          data-question="{{item}}"
+        >
+          <text>✦ {{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息项 -->
+    <view
+      class="message-item {{item.role === 'user' ? 'user' : 'assistant'}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+    >
+      <view class="avatar">
+        <text wx:if="{{item.role === 'user'}}">👤</text>
+        <text wx:else>☯</text>
+      </view>
+      <view class="message-content">
+        <view class="bubble">
+          <text class="text" wx:if="{{item.role === 'user'}}">{{item.content}}</text>
+          <rich-text wx:else nodes="{{item.formattedContent}}"></rich-text>
+        </view>
+        <text class="time">{{item.timeText}}</text>
+      </view>
+    </view>
+
+    <!-- AI思考动画 -->
+    <view class="message-item assistant" wx:if="{{streaming && messages.length > 0 && messages[messages.length - 1].content === ''}}">
+      <view class="avatar">☯</view>
+      <view class="message-content">
+        <view class="bubble">
+          <view class="loading-dots">
+            <view class="loading-dot"></view>
+            <view class="loading-dot"></view>
+            <view class="loading-dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 工具状态提示 -->
+    <view class="tool-status" wx:if="{{toolStatus}}">
+      <text class="tool-text">✦ {{toolStatus}}</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loadingHistory}}">
+      <text>加载中...</text>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <!-- 快捷标签 -->
+    <scroll-view class="quick-tags" scroll-x>
+      <view class="tag-list">
+        <view
+          class="tag-item"
+          wx:for="{{quickTags}}"
+          wx:key="*this"
+          bindtap="appendQuestion"
+          data-tag="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 输入框 -->
+    <view class="input-row">
+      <input
+        class="input-field"
+        value="{{inputText}}"
+        placeholder="请输入您的问题..."
+        disabled="{{streaming}}"
+        bindinput="onInputChange"
+        bindconfirm="sendMessage"
+      />
+      <button
+        class="send-btn {{canSend ? '' : 'disabled'}}"
+        bindtap="sendMessage"
+      >
+        <text>{{streaming ? '...' : '发送'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 档案选择 -->
+  <view class="profile-selector" wx:if="{{showProfileSelector}}" bindtap="hideProfileSelector">
+    <view class="selector-content" catchtap="stopPropagation">
+      <view class="selector-header">
+        <text>选择档案</text>
+        <text class="close" bindtap="hideProfileSelector">×</text>
+      </view>
+      <view class="profile-list">
+        <view
+          class="profile-item"
+          wx:for="{{profiles}}"
+          wx:key="id"
+          bindtap="selectProfile"
+          data-profile="{{item}}"
+        >
+          <text class="profile-name">{{item.name || '未命名'}}</text>
+          <text class="profile-info">{{item.birth_year}}年 / {{item.gender}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

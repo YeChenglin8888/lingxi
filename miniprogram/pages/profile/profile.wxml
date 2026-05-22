@@ -1,0 +1,121 @@
+<!-- pages/profile/profile.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="grid-lines"></view>
+    <view class="star star-1"></view>
+    <view class="star star-2"></view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <view class="empty-state" wx:if="{{!isLoggedIn}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">🔐</text>
+    </view>
+    <text class="empty-text">请先登录</text>
+    <text class="empty-desc">登录后可保存和管理档案</text>
+    <button class="btn-ghost login-btn" bindtap="handleLogin">✦ 登录 ✦</button>
+  </view>
+
+  <!-- 档案列表 -->
+  <view class="content" wx:if="{{isLoggedIn}}">
+    <!-- 标题 -->
+    <view class="header">
+      <view class="header-left">
+        <text class="page-title">我的档案</text>
+      </view>
+      <view class="count-badge">
+        <text>{{profiles.length}}</text>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-spinner" wx:if="{{loading}}">
+      <view class="loading-dots">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && profiles.length === 0}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-icon">📜</text>
+      </view>
+      <text class="empty-text">暂无档案</text>
+      <text class="empty-desc">请先在排盘页面创建档案</text>
+      <button class="btn-ghost" bindtap="goCreate">前往排盘</button>
+    </view>
+
+    <!-- 档案列表 -->
+    <view class="profile-list" wx:if="{{!loading && profiles.length > 0}}">
+      <view
+        class="profile-card"
+        wx:for="{{profiles}}"
+        wx:key="id"
+        bindtap="selectProfile"
+        data-profile="{{item}}"
+      >
+        <!-- 卡片装饰 -->
+        <view class="card-glow"></view>
+
+        <view class="profile-header">
+          <view class="profile-name-wrap">
+            <text class="profile-avatar">{{item.gender === '男' ? '♂' : '♀'}}</text>
+            <text class="profile-name">{{item.name || '未命名'}}</text>
+          </view>
+          <text class="profile-gender">{{item.gender}}</text>
+        </view>
+
+        <view class="profile-body">
+          <view class="info-row">
+            <text class="label">◆ 出生年月</text>
+            <text class="value">{{item.dateText}} {{item.timeText}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.birth_place}}">
+            <text class="label">◆ 出生地点</text>
+            <text class="value">{{item.birth_place}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.bazi_cache}}">
+            <text class="label">◆ 八字</text>
+            <text class="value bazi">{{item.baziText}}</text>
+          </view>
+        </view>
+
+        <view class="profile-footer">
+          <button class="action-btn chat-btn" catchtap="goChat" data-profile="{{item}}">
+            <text>✦ AI解读</text>
+          </button>
+          <button class="action-btn chart-btn" catchtap="viewChart" data-profile="{{item}}">
+            <text>☯ 查看命盘</text>
+          </button>
+          <button class="action-btn delete-btn" catchtap="confirmDelete" data-profile="{{item}}">
+            <text>✕ 删除</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 创建档案按钮 -->
+    <view class="create-btn" bindtap="goCreate">
+      <text class="plus">＋</text>
+      <text class="text">创建新档案</text>
+    </view>
+  </view>
+
+  <!-- 删除确认弹窗 -->
+  <view class="modal" wx:if="{{showDeleteModal}}" bindtap="hideDeleteModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-icon">⚠</view>
+      <text class="modal-title">确认删除</text>
+      <text class="modal-desc">删除后无法恢复，是否确认？</text>
+      <view class="modal-buttons">
+        <button class="btn-cancel" bindtap="hideDeleteModal">取消</button>
+        <button class="btn-confirm" bindtap="doDelete">确认删除</button>
+      </view>
+    </view>
+  </view>
+</view>

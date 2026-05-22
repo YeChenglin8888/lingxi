@@ -1,0 +1,259 @@
+/* ═══════════════════════════════════════════════════════════════════
+   灵犀古籍 AI — 水墨书法设计系统 v5.0
+   宣纸质感 × 水墨晕染 × 书法意境 × 留白美学 × 印章点睛
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&family=ZCOOL+QingKe+HuangYou&family=ZCOOL+XiaoWei&display=swap');
+
+:root {
+  /* 水墨色阶 */
+  --ink-deep: #1a1a1a;
+  --ink-heavy: #2c2c2c;
+  --ink-medium: #4a4a4a;
+  --ink-light: #6b6b6b;
+  --ink-faint: #8c8c8c;
+  --ink-wash: #b0b0b0;
+  --ink-mist: #d4d4d4;
+
+  /* 宣纸色 */
+  --paper: #f5f0e8;
+  --paper-warm: #f0ebe0;
+  --paper-aged: #e8e0d0;
+  --paper-deep: #ddd5c5;
+
+  /* 朱砂印 — 唯一的彩色点缀 */
+  --cinnabar: #c23a2b;
+  --cinnabar-light: #d4564a;
+  --cinnabar-wash: rgba(194, 58, 43, 0.08);
+  --cinnabar-glow: rgba(194, 58, 43, 0.15);
+
+  /* 金墨 */
+  --gold-ink: #8b7355;
+  --gold-light: #a6936d;
+
+  /* 青墨 */
+  --cyan-ink: #4a6741;
+  --cyan-light: #6b8c5e;
+
+  /* 五行色 — 低饱和度水墨版 */
+  --wx-metal: #9ca3af;
+  --wx-wood: #5b7553;
+  --wx-water: #4a6b7c;
+  --wx-fire: #9c4040;
+  --wx-earth: #8b7355;
+
+  /* 字体 */
+  --font-brush: 'ZCOOL QingKe HuangYou', 'STKaiti', 'KaiTi', cursive;
+  --font-seal: 'ZCOOL XiaoWei', 'SimSun', 'STSong', serif;
+  --font-body: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', serif;
+
+  /* 圆角 — 温润如玉 */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+
+  /* 缓动 */
+  --ease-ink: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-brush: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 阴影 */
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-float: 0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-ink: 0 0 20px rgba(0,0,0,0.05);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink-deep);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { height: 100%; }
+
+/* 宣纸纹理叠层 */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139,115,85,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0,0,0,0.02) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(139,115,85,0.02) 0%, transparent 45%);
+  pointer-events: none; z-index: 10000;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 99px; }
+
+/* ═══ 水墨卡片 ═══ */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--r-lg);
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s var(--ease-ink), box-shadow 0.4s var(--ease-ink);
+}
+.glass::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(0,0,0,0.04) 50%, transparent 90%);
+  z-index: 2;
+}
+.glass::after {
+  content: '';
+  position: absolute; top: -50%; left: -50%; right: -50%; bottom: -50%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(139,115,85,0.04) 0%, transparent 60%);
+  pointer-events: none; z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-ink);
+}
+.glass:hover {
+  box-shadow: var(--shadow-float);
+  transform: translateY(-1px);
+}
+.glass:hover::after {
+  opacity: 1;
+}
+
+.card-title {
+  font-family: var(--font-brush);
+  font-size: 14px; color: var(--ink-heavy);
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+  position: relative; z-index: 3;
+}
+.card-title::before {
+  content: ''; width: 4px; height: 16px;
+  background: var(--cinnabar); border-radius: 1px;
+  box-shadow: 0 0 6px var(--cinnabar-glow);
+}
+
+/* ═══ 按钮 ═══ */
+.btn-primary {
+  position: relative;
+  background: var(--ink-deep);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--r-xl);
+  padding: 16px 40px;
+  font-family: var(--font-brush); font-size: 20px; letter-spacing: 8px;
+  cursor: pointer; overflow: hidden; isolation: isolate;
+  transition: all 0.4s var(--ease-ink);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  background: var(--ink-heavy);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-primary::before {
+  content: ''; position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+.btn-primary:hover::before { animation: btn-shimmer 0.8s var(--ease-ink) forwards; }
+@keyframes btn-shimmer { to { left: 100%; } }
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: inherit; border: 1px solid rgba(255,255,255,0.1);
+  opacity: 0; transform: scale(1);
+}
+.btn-primary:active::after { animation: btn-pulse-ring 0.5s ease forwards; }
+@keyframes btn-pulse-ring { 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.08)} }
+
+.btn-secondary {
+  background: transparent; color: var(--ink-medium);
+  border: 1px solid rgba(0,0,0,0.12); border-radius: var(--r-xl);
+  padding: 12px 24px; font-family: var(--font-body); font-size: 14px;
+  cursor: pointer; transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.2);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06); transform: translateY(-1px);
+}
+
+/* ═══ 输入框 ═══ */
+.input-field {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: var(--r-md); padding: 14px 18px;
+  color: var(--ink-deep); font-family: var(--font-body); font-size: 15px;
+  width: 100%; outline: none;
+  transition: all 0.35s var(--ease-ink);
+}
+.input-field:focus {
+  border-color: rgba(0,0,0,0.2);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+  background: rgba(255,255,255,0.9);
+}
+.input-field::placeholder { color: var(--ink-wash); }
+input[type="date"], input[type="time"] { color-scheme: light; }
+
+/* ═══ 动画库 ═══ */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes breathe { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.05);opacity:1} }
+@keyframes slide-up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fade-in { from{opacity:0} to{opacity:1} }
+@keyframes ripple { 0%{transform:scale(0);opacity:.4} 100%{transform:scale(4);opacity:0} }
+@keyframes ink-drop {
+  0% { transform: scale(0); opacity: 1; border-radius: 50%; }
+  50% { opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; border-radius: 40%; }
+}
+@keyframes ink-spread {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  50% { opacity: 0.4; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes brush-stroke {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes seal-stamp {
+  0% { transform: scale(1.3) rotate(-5deg); opacity: 0; }
+  60% { transform: scale(0.95) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes ink-wash-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes stagger-in {
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes typing-cursor { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes dash-flow { to { stroke-dashoffset: -20; } }
+@keyframes pulse-dot {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+@keyframes morph-border {
+  0%,100%{border-radius: 12px}
+  25%{border-radius: 14px 10px 14px 10px}
+  50%{border-radius: 10px 14px 10px 14px}
+  75%{border-radius: 14px 10px 10px 14px}
+}
+
+/* ═══ 瘦金体风格辅助类 ═══ */
+.shoujin {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  transform: scaleY(1.12);
+  transform-origin: center bottom;
+}

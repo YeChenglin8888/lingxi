@@ -1,0 +1,140 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="grid-lines"></view>
+    <view class="rotating-ring"></view>
+    <view class="star star-1"></view>
+    <view class="star star-2"></view>
+    <view class="star star-3"></view>
+    <view class="star star-4"></view>
+    <view class="star star-5"></view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-wrapper">
+    <!-- 标题 -->
+    <view class="header">
+      <text class="title">灵犀古籍 AI</text>
+      <text class="subtitle">探索命理 · 溯源古籍</text>
+      <view class="bagua-decoration">
+        <text class="bagua-char">乾</text>
+        <text class="bagua-char">兑</text>
+        <text class="bagua-char">离</text>
+        <text class="bagua-char">震</text>
+        <text class="bagua-char">巽</text>
+        <text class="bagua-char">坎</text>
+        <text class="bagua-char">艮</text>
+        <text class="bagua-char">坤</text>
+      </view>
+    </view>
+
+    <!-- 输入表单 -->
+    <view class="form-card">
+      <!-- 表单标题 -->
+      <view class="form-title">
+        <text class="form-title-icon">☯</text>
+        <text class="form-title-text">排盘信息</text>
+        <text class="form-title-icon">☯</text>
+      </view>
+
+      <!-- 称呼 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>称呼</text>
+        <input
+          class="input-field"
+          value="{{form.name}}"
+          placeholder-class="placeholder"
+          bindinput="onNameInput"
+          bindblur="onNameInput"
+        />
+      </view>
+
+      <!-- 性别 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>性别</text>
+        <view class="gender-picker">
+          <view
+            class="gender-option {{form.gender === '男' ? 'active' : ''}}"
+            bindtap="onGenderSelect"
+            data-gender="男"
+          >
+            <text>♂ 男</text>
+          </view>
+          <view
+            class="gender-option {{form.gender === '女' ? 'active' : ''}}"
+            bindtap="onGenderSelect"
+            data-gender="女"
+          >
+            <text>♀ 女</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 日历类型 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>日历类型</text>
+        <view class="calendar-switch">
+          <view
+            class="switch-option {{!form.isLunar ? 'active' : ''}}"
+            bindtap="onCalendarSelect"
+            data-lunar="{{false}}"
+          >
+            <text>☀ 公历</text>
+          </view>
+          <view
+            class="switch-option {{form.isLunar ? 'active' : ''}}"
+            bindtap="onCalendarSelect"
+            data-lunar="{{true}}"
+          >
+            <text>☾ 农历</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 出生日期 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>出生日期</text>
+        <picker mode="date" value="{{dateStr}}" bindchange="onDateChange">
+          <view class="picker-value">
+            <text>{{dateStr || '请选择日期'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 出生时间 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>出生时间</text>
+        <picker mode="time" value="{{timeStr}}" bindchange="onTimeChange">
+          <view class="picker-value">
+            <text>{{timeStr || '请选择时间'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 出生地点 -->
+      <view class="form-item">
+        <text class="label"><text class="label-dot">◆</text>出生地点</text>
+        <picker mode="region" value="{{regionValue}}" bindchange="onRegionChange">
+          <view class="picker-value">
+            <text>{{regionValue.length > 0 ? regionValue.join(' ') : '请选择出生地点'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="btn-primary submit-btn" bindtap="handleSubmit" loading="{{submitting}}">
+      <text wx:if="{{!submitting}}">推 演</text>
+      <text wx:else>推演中...</text>
+    </button>
+
+    <!-- 登录提示 -->
+    <view class="login-tip" wx:if="{{!isLoggedIn}}">
+      <text>✦ 未登录，提交时将自动登录 ✦</text>
+    </view>
+  </view>
+</view>
